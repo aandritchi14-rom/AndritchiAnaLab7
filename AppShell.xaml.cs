@@ -1,10 +1,10 @@
-﻿namespace AndritchiAnaLab7
+﻿namespace AndritchiAnaLab7;
+
+public partial class AppShell : Shell
 {
-    public partial class AppShell : Shell
+    public AppShell()
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        InitializeComponent();
+        Routing.RegisterRoute(nameof(ListPage), typeof(ListPage));
     }
 }
