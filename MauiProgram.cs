@@ -1,5 +1,5 @@
-﻿using Microsoft.Extensions.Logging;
-using AndritchiAnaLab7.Data;
+﻿using AndritchiAnaLab7.Data;
+using Microsoft.Extensions.Logging;
 
 namespace AndritchiAnaLab7;
 
@@ -16,7 +16,11 @@ public static class MauiProgram
                 fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
             });
 
-        builder.Services.AddSingleton<ShoppingListDatabase>();
+        builder.Services.AddSingleton(new HttpClient
+        {
+            BaseAddress = new Uri(Constants.BaseAddress)
+        });
+        builder.Services.AddSingleton<IShopListService, RestShopListService>();
         builder.Services.AddSingleton<ListEntryPage>();
         builder.Services.AddTransient<ListPage>();
 

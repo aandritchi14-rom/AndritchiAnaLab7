@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="../ShoppingListAPI/ShoppingListAPI.csproj" Id="d5b02c66-1762-4cbb-bf40-6021f21f0ee2" />
   <Project Path="AndritchiAnaLab7.csproj" />
 </Solution>

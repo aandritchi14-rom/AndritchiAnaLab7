@@ -1,37 +1,36 @@
 <?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             xmlns:models="clr-namespace:AndritchiAnaLab7.Models"
              x:Class="AndritchiAnaLab7.ListEntryPage"
              Title="My Shopping Lists">
     <ContentPage.ToolbarItems>
-        <ToolbarItem Text="Add Shopping List"
-                     Clicked="OnShopListAddedClicked" />
+        <ToolbarItem Text="Add" Clicked="OnShopListAddedClicked" />
     </ContentPage.ToolbarItems>
 
-    <Grid RowDefinitions="Auto,*" Margin="20">
+    <Grid RowDefinitions="Auto,*">
         <SearchBar x:Name="searchBar"
-                   Placeholder="Search shopping lists"
+                   Grid.Row="0"
+                   Placeholder="Search lists..."
+                   SearchButtonPressed="OnSearchButtonPressed"
                    TextChanged="OnSearchTextChanged" />
 
-        <CollectionView x:Name="collectionView" Grid.Row="1"
-                        SelectionMode="Single"
-                        SelectionChanged="OnSelectionChanged">
-            <CollectionView.EmptyView>
-                <Label Text="No shopping lists yet."
-                       HorizontalOptions="Center" />
-            </CollectionView.EmptyView>
-            <CollectionView.ItemTemplate>
-                <DataTemplate x:DataType="models:ShopList">
-                    <VerticalStackLayout Padding="0,8">
-                        <Label Text="{Binding Description}" FontSize="18" />
-                        <Label Text="{Binding Date, StringFormat='{0:dd.MM.yyyy HH:mm}'}"
-                               FontSize="13" TextColor="Gray" />
-                        <Label Text="{Binding Budget, StringFormat='{0:N2} lei'}"
-                               FontSize="13" TextColor="Gray" />
-                    </VerticalStackLayout>
-                </DataTemplate>
-            </CollectionView.ItemTemplate>
-        </CollectionView>
+        <RefreshView x:Name="refreshView"
+                     Grid.Row="1"
+                     Refreshing="OnRefreshing">
+            <CollectionView x:Name="collectionView"
+                            Margin="20"
+                            SelectionMode="Single"
+                            SelectionChanged="OnSelectionChanged">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <VerticalStackLayout Padding="0,5">
+                            <Label Text="{Binding Description}" FontSize="Medium" />
+                            <Label Text="{Binding Date, StringFormat='{0:dd MMM yyyy}'}"
+                                   FontSize="Small" TextColor="Gray" />
+                        </VerticalStackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
     </Grid>
 </ContentPage>

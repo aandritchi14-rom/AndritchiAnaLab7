@@ -5,23 +5,55 @@ namespace AndritchiAnaLab7;
 
 public partial class ListEntryPage : ContentPage
 {
-    readonly ShoppingListDatabase database;
+    readonly IShopListService service;
 
-    public ListEntryPage(ShoppingListDatabase database)
+    public ListEntryPage(IShopListService service)
     {
         InitializeComponent();
-        this.database = database;
+        this.service = service;
     }
 
     protected override async void OnAppearing()
     {
         base.OnAppearing();
-        collectionView.ItemsSource = await database.SearchShopListsAsync(searchBar.Text ?? "");
+        await LoadListsAsync(searchBar.Text);
+    }
+
+    async Task LoadListsAsync(string? text)
+    {
+        if (Connectivity.Current.NetworkAccess != NetworkAccess.Internet)
+        {
+            await DisplayAlertAsync("Fără conexiune",
+                "Verificați conexiunea la internet.", "OK");
+            return;
+        }
+        try
+        {
+            collectionView.ItemsSource = string.IsNullOrWhiteSpace(text)
+                ? await service.GetShopListsAsync()
+                : await service.SearchShopListsAsync(text);
+        }
+        catch (HttpRequestException ex)
+        {
+            await DisplayAlertAsync("Eroare",
+                $"Listele nu au putut fi încărcate: {ex.Message}", "OK");
+        }
+    }
+
+    async void OnSearchButtonPressed(object? sender, EventArgs e)
+    {
+        await LoadListsAsync(searchBar.Text);
     }
 
     async void OnSearchTextChanged(object? sender, TextChangedEventArgs e)
     {
-        collectionView.ItemsSource = await database.SearchShopListsAsync(e.NewTextValue ?? "");
+        await LoadListsAsync(e.NewTextValue);
+    }
+
+    async void OnRefreshing(object? sender, EventArgs e)
+    {
+        await LoadListsAsync(searchBar.Text);
+        refreshView.IsRefreshing = false;
     }
 
     async void OnShopListAddedClicked(object? sender, EventArgs e)
